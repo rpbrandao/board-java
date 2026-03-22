@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+
+    <changeSet id="1" author="dio-board">
+        <createTable tableName="board">
+            <column name="id"   type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="name" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="2" author="dio-board">
+        <createTable tableName="board_column">
+            <column name="id"        type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="name"      type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="col_order" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="kind"      type="VARCHAR(50)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="board_id"  type="BIGINT">
+                <constraints nullable="false"
+                             foreignKeyName="fk_column_board"
+                             references="board(id)"
+                             deleteCascade="true"/>
+            </column>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="3" author="dio-board">
+        <createTable tableName="card">
+            <column name="id"           type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="title"        type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="description"  type="TEXT"/>
+            <column name="blocked"      type="BOOLEAN" defaultValueBoolean="false">
+                <constraints nullable="false"/>
+            </column>
+            <column name="block_reason" type="VARCHAR(500)"/>
+            <column name="created_at"   type="TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+            <column name="updated_at"   type="TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+            <column name="column_id"    type="BIGINT">
+                <constraints nullable="false"
+                             foreignKeyName="fk_card_column"
+                             references="board_column(id)"
+                             deleteCascade="true"/>
+            </column>
+        </createTable>
+    </changeSet>
+
+</databaseChangeLog>
